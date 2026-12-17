@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查詢建築材料的密度、導熱係數、比熱及原始資料。">
+  <title>建材索引 | 建材資料庫</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="materials.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark" data-icon="layers"></span>
+      <span><strong>建材索引</strong><small>MATERIAL INDEX</small></span>
+    </a>
+    <nav aria-label="網站導覽">
+      <button id="browse" class="nav-link active" aria-current="page"><span data-icon="grid"></span>材料總覽</button>
+      <button id="favorites" class="nav-link"><span data-icon="bookmark"></span>我的收藏</button>
+      <button id="sources" class="nav-link"><span data-icon="link"></span>資料來源</button>
+    </nav>
+    <div class="sidebar-foot"><span data-icon="database"></span><div>EnergyPlus<small>資料集 v25.2.0</small></div></div>
+  </aside>
+  <main>
+    <div class="page">
+      <header class="topbar"><span><span data-icon="grid"></span><span id="crumb">材料總覽</span></span><a id="top-source" target="_blank" rel="noopener">GitHub 資料來源 <span data-icon="external"></span></a></header>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow"><span></span> BUILDING MATERIAL LIBRARY</p>
+          <h1 id="hero-title">建材資料庫</h1>
+          <p class="hero-copy">從混凝土到隔熱材料，查找常見建材的物理性質與原始來源。</p>
+        </div>
+        <div class="samples" aria-hidden="true"><span class="sample sample-a"></span><span class="sample sample-b"></span><span class="sample sample-c"></span></div>
+      </section>
+      <section class="catalog" aria-labelledby="catalog-title">
+        <div class="section-head">
+          <div><h2 id="catalog-title">探索材料</h2><p id="total"></p></div>
+          <button class="outline" id="export"><span data-icon="download"></span>匯出 CSV</button>
+        </div>
+        <div class="controls">
+          <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="搜尋材料名稱、英文或代碼…" aria-label="搜尋材料"></label>
+          <label class="sort"><span data-icon="sort"></span><select id="sort" aria-label="排序"><option value="default">預設排序</option><option value="name">依材料名稱</option><option value="density">密度由低到高</option><option value="conductivity">導熱係數由低到高</option></select></label>
+          <div class="view-toggle" role="group" aria-label="顯示方式"><button id="grid" aria-label="卡片檢視" aria-pressed="true"><span data-icon="grid"></span></button><button id="list" aria-label="列表檢視" aria-pressed="false"><span data-icon="list"></span></button></div>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="材料分類"></div>
+        <div class="result-line"><span id="results" role="status"></span><span>材質圖片為示意</span></div>
+        <div id="cards" class="cards"></div>
+        <div id="empty" class="empty" hidden><h3 id="empty-title"></h3><button class="outline" id="reset"></button></div>
+      </section>
+      <footer>建材索引 <span>・</span> 建築熱傳模擬參考資料</footer>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <button id="close-dialog" class="close" aria-label="關閉"><span data-icon="close"></span></button>
+    <div id="dialog-body"></div>
+  </dialog>
+  <template id="card-template">
+    <article class="card">
+      <div class="card-photo"><img alt="" loading="lazy"><span class="badge"></span><button class="save"><span data-icon="bookmark"></span></button></div>
+      <div class="card-body"><p class="material-code"></p><h3></h3><p class="material-english"></p><dl class="metrics"></dl><button class="details">查看材料 <span aria-hidden="true">↗</span></button></div>
+    </article>
+  </template>
+</body>
+</html>
