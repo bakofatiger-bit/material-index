@@ -1,7 +1,9 @@
 const sourceUrl = "https://github.com/NatLabRockies/EnergyPlus/blob/v25.2.0/datasets/ASHRAE_2005_HOF_Materials.idf";
 const categories = {
   concrete: "混凝土", wood: "木材", brick: "磚材", gypsum: "板材與面材",
-  metal: "金屬", insulation: "隔熱材料", stone: "石材", roofing: "屋面材料"
+  metal: "金屬", insulation: "隔熱與隔音", stone: "石材", roofing: "屋面材料",
+  paving: "鋪面", cement: "水泥", aggregate: "砂石粒料", waterproof: "防水材",
+  flooring: "地坪與地板", coatings: "塗料", tile: "陶瓷面磚", adhesive: "接著與填縫", glass: "玻璃"
 };
 
 // 原始物性值與厚度皆沿用 EnergyPlus 的 SI 單位。

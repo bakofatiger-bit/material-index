@@ -7,6 +7,7 @@
   <title>建材索引 | 建材資料庫</title>
   <link rel="stylesheet" href="style.css">
   <script src="materials.js" defer></script>
+  <script src="taiwan.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -20,16 +21,16 @@
       <button id="favorites" class="nav-link"><span data-icon="bookmark"></span>我的收藏</button>
       <button id="sources" class="nav-link"><span data-icon="link"></span>資料來源</button>
     </nav>
-    <div class="sidebar-foot"><span data-icon="database"></span><div>EnergyPlus<small>資料集 v25.2.0</small></div></div>
+    <div class="sidebar-foot"><span data-icon="database"></span><div>台灣建材資料<small>查核至 2026.12.17</small></div></div>
   </aside>
   <main>
     <div class="page">
-      <header class="topbar"><span><span data-icon="grid"></span><span id="crumb">材料總覽</span></span><a id="top-source" target="_blank" rel="noopener">GitHub 資料來源 <span data-icon="external"></span></a></header>
+      <header class="topbar"><span><span data-icon="grid"></span><span id="crumb">材料總覽</span></span><button id="top-source" class="top-source">查看資料來源 <span data-icon="link"></span></button></header>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-content">
           <p class="eyebrow"><span></span> BUILDING MATERIAL LIBRARY</p>
           <h1 id="hero-title">建材資料庫</h1>
-          <p class="hero-copy">從混凝土到隔熱材料，查找常見建材的物理性質與原始來源。</p>
+          <p class="hero-copy">查找台灣營建資材、室內裝修產品、綠建材標章與材料物性。</p>
         </div>
         <div class="samples" aria-hidden="true"><span class="sample sample-a"></span><span class="sample sample-b"></span><span class="sample sample-c"></span></div>
       </section>
@@ -39,16 +40,19 @@
           <button class="outline" id="export"><span data-icon="download"></span>匯出 CSV</button>
         </div>
         <div class="controls">
-          <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="搜尋材料名稱、英文或代碼…" aria-label="搜尋材料"></label>
-          <label class="sort"><span data-icon="sort"></span><select id="sort" aria-label="排序"><option value="default">預設排序</option><option value="name">依材料名稱</option><option value="density">密度由低到高</option><option value="conductivity">導熱係數由低到高</option></select></label>
+          <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="搜尋品名、廠商、標章或工項代碼…" aria-label="搜尋材料"></label>
+          <label class="sort"><span data-icon="sort"></span><select id="sort" aria-label="排序"><option value="default">預設排序</option><option value="date">資料日期由新到舊</option><option value="name">依材料名稱</option><option value="density">密度由低到高</option><option value="conductivity">導熱係數由低到高</option></select></label>
           <div class="view-toggle" role="group" aria-label="顯示方式"><button id="grid" aria-label="卡片檢視" aria-pressed="true"><span data-icon="grid"></span></button><button id="list" aria-label="列表檢視" aria-pressed="false"><span data-icon="list"></span></button></div>
         </div>
-        <div class="filters" id="filters" role="group" aria-label="材料分類"></div>
+        <div class="filter-row">
+          <label class="dataset">資料類型 <select id="dataset"><option value="all">全部來源</option><option value="green">台灣綠建材標章</option><option value="budget">臺南營建預算單價</option><option value="model">EnergyPlus 物性</option></select></label>
+          <div class="filters" id="filters" role="group" aria-label="材料分類"></div>
+        </div>
         <div class="result-line"><span id="results" role="status"></span><span>材質圖片為示意</span></div>
         <div id="cards" class="cards"></div>
         <div id="empty" class="empty" hidden><h3 id="empty-title"></h3><button class="outline" id="reset"></button></div>
       </section>
-      <footer>建材索引 <span>・</span> 建築熱傳模擬參考資料</footer>
+      <footer>建材索引 <span>・</span> 台灣資料查核至 2026 年 12 月 17 日</footer>
     </div>
   </main>
   <dialog id="dialog" aria-labelledby="dialog-title">
